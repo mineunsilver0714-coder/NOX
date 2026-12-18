@@ -1,0 +1,45 @@
+; Godot 4.5 프로젝트 파일
+
+config_version=5
+
+[application]
+
+config/name="NOX"
+run/main_scene="res://scenes/hub.tscn"
+config/features=PackedStringArray("4.5", "Forward Plus")
+
+[autoload]
+
+Game="*res://scripts/game.gd"
+Audio="*res://scripts/audio.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+
+renderer/rendering_method.web="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+anti_aliasing/quality/msaa_3d=1
+
+[shader_globals]
+
+world_saturation={
+"type": "float",
+"value": 0.0
+}
+
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
