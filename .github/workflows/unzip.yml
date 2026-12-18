@@ -1,0 +1,28 @@
+name: Auto Unzip Godot
+on: [push]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and Clean
+        run: |
+          if [ -f godot.zip ]; then
+            unzip -o godot.zip
+            rm -rf godot.zip .godot
+            # 만약 압축이 하위 폴더 1개 안에 풀렸다면 밖으로 꺼내기
+            dirs=(*/)
+            if [ ${#dirs[@]} -eq 1 ] && [ ! -f project.godot ]; then
+              shopt -s dotglob
+              mv "${dirs[0]}"* . 2>/dev/null || true
+              rmdir "${dirs[0]}" 2>/dev/null || true
+            fi
+            rm -rf .godot
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add .
+            git commit -m "Auto extract Godot project" || true
+            git push
+          fi
